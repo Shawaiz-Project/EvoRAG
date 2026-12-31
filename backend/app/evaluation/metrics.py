@@ -1,3 +1,4 @@
+from collections import Counter
 from math import log2
 from uuid import UUID
 
@@ -20,7 +21,13 @@ def retrieval_metrics(
         }
     grades = [relevant.get(chunk, 0) for chunk in ranks[:k]]
     matched = [index for index, grade in enumerate(grades, 1) if grade > 0]
-    ideal = sorted(relevant.values(), reverse=True)[:k]
+    # Relevance labels repeat across chunks. Sort only the distinct grades.
+    counts = Counter(relevant.values())
+    ideal: list[int] = []
+    for grade in sorted(counts, reverse=True):
+        ideal.extend([grade] * min(counts[grade], k - len(ideal)))
+        if len(ideal) == k:
+            break
     dcg = sum((2**grade - 1) / log2(index + 2) for index, grade in enumerate(grades))
     idcg = sum((2**grade - 1) / log2(index + 2) for index, grade in enumerate(ideal))
     recall = len(matched) / len(relevant)
