@@ -1,5 +1,7 @@
 # EvoRAG 2.0
 
+[docs](docs) · [compose.yaml](compose.yaml) · [backend](backend) · [frontend](frontend)
+
 EvoRAG is a local research platform for adaptive retrieval-augmented generation. It turns versioned documents into a searchable corpus, generates answers with traceable citations, and lets an independent Teacher RAG review those answers. Administrators can verify, approve, publish, and roll back proposed knowledge corrections. The Research Lab compares retrieval and answer quality across versioned configurations.
 
 [Architecture](#architecture) · [Quick start](#quick-start) · [Using the dashboard](#using-the-dashboard) · [API](#api) · [Development](#development) · [Verification](#verification) · [Operations](#operations) · [Current limits](#current-limits)
